@@ -29,6 +29,7 @@ class ProfileActivity : ComponentActivity() {
         val patientAge1 = intent.getStringExtra("patientAge1") ?: "No Age"
         val patientId1 = intent.getStringExtra("patientId1") ?: "No ID"
         val disease1 = intent.getStringExtra("disease1") ?: "No Disease"
+
         val patientName2 = intent.getStringExtra("patientName2") ?: "No Name"
         val patientAge2 = intent.getStringExtra("patientAge2") ?: "No Age"
         val patientId2 = intent.getStringExtra("patientId2") ?: "No ID"
@@ -41,6 +42,7 @@ class ProfileActivity : ComponentActivity() {
                     patientage1 = patientAge1,
                     patientid1 = patientId1,
                     disease1 = disease1,
+
                     patientname2 = patientName2,
                     patientage2 = patientAge2,
                     patientid2 = patientId2,
@@ -93,22 +95,5 @@ fun profilescreen(
             }
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
-
-        Card(modifier = Modifier
-            .fillMaxWidth()
-        ) {
-            Column(modifier = Modifier.padding(16.dp)) {
-                Text("Patient 2", style = MaterialTheme.typography.titleMedium, fontWeight = FontWeight.SemiBold)
-                Spacer(modifier = Modifier.height(8.dp))
-                Text("Name: $patientname2", style = MaterialTheme.typography.bodyLarge)
-                Spacer(modifier = Modifier.height(8.dp))
-                Text("Age: $patientage2", style = MaterialTheme.typography.bodyLarge)
-                Spacer(modifier = Modifier.height(8.dp))
-                Text("Patient ID: $patientid2", style = MaterialTheme.typography.bodyLarge)
-                Spacer(modifier = Modifier.height(8.dp))
-                Text("Disease: $disease2", style = MaterialTheme.typography.bodyLarge)
-            }
-        }
     }
 }

@@ -135,6 +135,8 @@ fun dashboardscreen(activity: ComponentActivity) {
                                         val intent = Intent(activity, AppointmentActivity::class.java)
                                         intent.putExtra("doctorName1", "Dr. Mehta")
                                         intent.putExtra("appointmentTime1", "10:30 AM")
+                                        intent.putExtra("doctorName2", "Dr. Sharma")
+                                        intent.putExtra("appointmentTime2", "10:30 AM")
                                         activity.startActivity(intent)
                                     }
 

@@ -26,6 +26,7 @@ class AppointmentActivity : ComponentActivity() {
 
         val doctor_name1 = intent.getStringExtra("doctorName1") ?: "No Doctor"
         val appointment_time1 = intent.getStringExtra("appointmentTime1") ?: "No Time"
+
         val doctor_name2 = intent.getStringExtra("doctorName2") ?: "No Doctor"
         val appointment_time2 = intent.getStringExtra("appointmentTime2") ?: "No Time"
 
