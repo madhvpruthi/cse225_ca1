@@ -40,24 +40,26 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
 
         setContent {
-            CA1Theme {
-                var showsplash by remember { mutableStateOf(true) }
-
-                LaunchedEffect(Unit) {
-                    delay(2000)
-                    showsplash = false
-                }
-
-                if (showsplash) {
-                    splashscreen()
-                } else {
-                   dashboardscreen(this)
-                }
-            }
+            hospitalapp()
         }
     }
 }
 
+@Composable
+fun hospitalapp() {
+    var showSplash by remember { mutableStateOf(true) }
+
+    LaunchedEffect(Unit) {
+        delay(2000)
+        showSplash = false
+    }
+
+    if (showSplash) {
+        splashscreen()
+    } else {
+        dashboardscreen()
+    }
+}
 @Composable
 fun splashscreen() {
     Box(
@@ -84,7 +86,8 @@ fun splashscreen() {
 }
 
 @Composable
-fun dashboardscreen(activity: ComponentActivity) {
+fun dashboardscreen() {
+    val context = androidx.compose.ui.platform.LocalContext.current
     val menuItems = listOf("Patient Profile", "Appointments", "Billing")
         Column(
             modifier = Modifier
@@ -118,7 +121,7 @@ fun dashboardscreen(activity: ComponentActivity) {
                             .clickable {
                                 when (item) {
                                     "Patient Profile" -> {
-                                        val intent = Intent(activity, ProfileActivity::class.java)
+                                        val intent = Intent(context, ProfileActivity::class.java)
                                         intent.putExtra("patientName1", "Madhav")
                                         intent.putExtra("patientAge1", "21")
                                         intent.putExtra("patientId1", "P102")
@@ -128,25 +131,25 @@ fun dashboardscreen(activity: ComponentActivity) {
                                         intent.putExtra("patientAge2", "19")
                                         intent.putExtra("patientId2", "P118")
                                         intent.putExtra("disease2", "Fever")
-                                        activity.startActivity(intent)
+                                        context.startActivity(intent)
                                     }
 
                                     "Appointments" -> {
-                                        val intent = Intent(activity, AppointmentActivity::class.java)
+                                        val intent = Intent(context, AppointmentActivity::class.java)
                                         intent.putExtra("doctorName1", "Dr. Mehta")
                                         intent.putExtra("appointmentTime1", "10:30 AM")
-                                        intent.putExtra("doctorName2", "Dr. Sharma")
+                                        intent.putExtra("doctorName2", "Dr. Mehta")
                                         intent.putExtra("appointmentTime2", "10:30 AM")
-                                        activity.startActivity(intent)
+                                        context.startActivity(intent)
                                     }
 
                                     "Billing" -> {
-                                        val intent = Intent(activity, BillingActivity::class.java)
+                                        val intent = Intent(context, BillingActivity::class.java)
                                         intent.putExtra("billAmount1", "₹2500")
                                         intent.putExtra("paymentStatus1", "Paid")
                                         intent.putExtra("billAmount2", "₹1800")
                                         intent.putExtra("paymentStatus2", "Paid")
-                                        activity.startActivity(intent)
+                                        context.startActivity(intent)
                                     }
                                 }
                             },
